@@ -172,6 +172,10 @@ def train(
 
         iter += 1
 
+    path = os.path.join(args.output_dir, f"ckpt_{iter}.pt")
+    utils.save_checkpoint(model, optimizer, iter, out=path)
+    logger.info("Saved checkpoint: %s", path)
+
 
 if __name__ == "__main__":
     argparser = argparse.ArgumentParser()
